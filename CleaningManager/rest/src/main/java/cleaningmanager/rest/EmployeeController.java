@@ -23,7 +23,7 @@ public class EmployeeController {
         this.employeeService = employeeService;
     }
     
-    @GetMapping(path = "/employees/1")
+    @GetMapping(path = "/employees/one")
     public EmployeeRepository.Employee getEmployee() {
         return employeeService.getEmployee();
     }
