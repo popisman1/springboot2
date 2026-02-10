@@ -21,7 +21,7 @@ public class EmployeeService {
     }
     
     public Employee getEmployee() {
-        return employeeRepository.findById(Long.MIN_VALUE).get();
+        return employeeRepository.findById(1L).get();
     }
     
     public List<Employee> getListOfEmployee() {
