@@ -1,6 +1,6 @@
 package cleaningmanager.rest;
 
-import cleaningmanager.repository.EmployeeRepository;
+import cleaningmanager.domain.Employee;
 import cleaningmanager.service.EmployeeService;
 import java.util.List;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -24,12 +24,12 @@ public class EmployeeController {
     }
     
     @GetMapping(path = "/employees/one")
-    public EmployeeRepository.Employee getEmployee() {
+    public Employee getEmployee() {
         return employeeService.getEmployee();
     }
     
     @GetMapping(path = "/employees/all")
-    public List<EmployeeRepository.Employee> getListOfEmployee() {
+    public List<Employee> getListOfEmployee() {
         return employeeService.getListOfEmployee();
     }
     

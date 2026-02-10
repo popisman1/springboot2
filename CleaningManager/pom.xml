@@ -9,6 +9,7 @@
         <module>rest</module>
         <module>service</module>
         <module>repository</module>
+        <module>domain</module>
     </modules>
     <properties>
         <java.version>21</java.version>

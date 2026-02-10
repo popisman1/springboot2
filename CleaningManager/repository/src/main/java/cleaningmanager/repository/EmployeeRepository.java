@@ -1,6 +1,7 @@
 package cleaningmanager.repository;
 
-import java.util.List;
+import cleaningmanager.domain.Employee;
+import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 
 /**
@@ -8,15 +9,7 @@ import org.springframework.stereotype.Repository;
  * @author awi
  */
 @Repository
-public class EmployeeRepository {
-
-     public record Employee(String name, int birthYear){}
+public interface EmployeeRepository extends JpaRepository<Employee, Long>{
      
-     public Employee get() {
-        return new Employee("Kalle Karlsson", 2001);
-    }
     
-    public List<Employee> getAll() {
-        return List.of(new Employee("Kalle Karlsson", 2001), new Employee("Albert Einstein", 1879));
-    }
 }

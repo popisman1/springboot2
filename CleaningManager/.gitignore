@@ -25,4 +25,5 @@ Thumbs.db
 **/*.war
 **/*.ear
 
-
+# Springboot specifika filer
+**/*.properties

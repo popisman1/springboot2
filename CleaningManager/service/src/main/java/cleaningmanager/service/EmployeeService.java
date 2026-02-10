@@ -1,7 +1,7 @@
 package cleaningmanager.service;
 
+import cleaningmanager.domain.Employee;
 import cleaningmanager.repository.EmployeeRepository;
-import cleaningmanager.repository.EmployeeRepository.Employee;
 import java.util.List;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -21,10 +21,10 @@ public class EmployeeService {
     }
     
     public Employee getEmployee() {
-        return employeeRepository.get();
+        return employeeRepository.findById(Long.MIN_VALUE).get();
     }
     
     public List<Employee> getListOfEmployee() {
-        return employeeRepository.getAll();
+        return employeeRepository.findAll();
     }
 }
