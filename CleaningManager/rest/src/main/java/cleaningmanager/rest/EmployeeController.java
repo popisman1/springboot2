@@ -13,7 +13,7 @@ import org.springframework.web.bind.annotation.RestController;
  * @author awi
  */
 @RestController
-@RequestMapping("/api")
+@RequestMapping("/api/employees")
 public class EmployeeController {
     
     private final EmployeeService employeeService;
@@ -23,14 +23,14 @@ public class EmployeeController {
         this.employeeService = employeeService;
     }
     
-    @GetMapping(path = "/employees/one")
+    @GetMapping(path = "/one")
     public Employee getEmployee() {
-        return employeeService.getEmployee();
+        return employeeService.getEmployeeById(1L);
     }
     
-    @GetMapping(path = "/employees/all")
-    public List<Employee> getListOfEmployee() {
-        return employeeService.getListOfEmployee();
+    @GetMapping(path = "/all")
+    public List<Employee> getListOfAllEmployee() {
+        return employeeService.getListOfAllEmployee();
     }
     
 }

@@ -20,11 +20,11 @@ public class EmployeeService {
         this.employeeRepository = employeeRepository;
     }
     
-    public Employee getEmployee() {
-        return employeeRepository.findById(1L).get();
+    public Employee getEmployeeById(Long id) {
+        return employeeRepository.findById(id).get();
     }
     
-    public List<Employee> getListOfEmployee() {
+    public List<Employee> getListOfAllEmployee() {
         return employeeRepository.findAll();
     }
 }
