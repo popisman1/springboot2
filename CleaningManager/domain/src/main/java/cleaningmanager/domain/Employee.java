@@ -1,10 +1,12 @@
 package cleaningmanager.domain;
 
+import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import java.time.LocalDate;
+import java.util.UUID;
 
 /**
  *
@@ -19,6 +21,8 @@ public class Employee {
     private String firstName;
     private String lastName;
     private LocalDate birthDate;
+    @Column(nullable = false, unique = true)
+    private UUID uuid;
 
     public Long getId() {
         return id;
@@ -51,7 +55,14 @@ public class Employee {
     public void setBirthDate(LocalDate birthDate) {
         this.birthDate = birthDate;
     }
+
+    public UUID getUuid() {
+        return uuid;
+    }
     
+    public void generateUuid() {
+        this.uuid = UUID.randomUUID();
+    }
     
     
 }

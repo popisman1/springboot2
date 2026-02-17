@@ -5,6 +5,9 @@ import cleaningmanager.service.EmployeeService;
 import java.util.List;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
@@ -23,12 +26,17 @@ public class EmployeeController {
         this.employeeService = employeeService;
     }
     
-    @GetMapping(path = "/one")
-    public Employee getEmployee() {
-        return employeeService.getEmployeeById(1L);
+    @PostMapping(path = "")
+    public Employee saveNewEmployee(@RequestBody Employee newEmployee) {
+        return employeeService.saveNewEmployee(newEmployee);
     }
     
-    @GetMapping(path = "/all")
+    @GetMapping(path = "/{employeeId}")
+    public Employee getEmployee(@PathVariable(name = "employeeId")Long id) {
+        return employeeService.getEmployeeById(id);
+    }
+    
+    @GetMapping(path = "")
     public List<Employee> getListOfAllEmployee() {
         return employeeService.getListOfAllEmployee();
     }

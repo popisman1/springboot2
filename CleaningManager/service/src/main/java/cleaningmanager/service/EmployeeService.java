@@ -20,6 +20,10 @@ public class EmployeeService {
         this.employeeRepository = employeeRepository;
     }
     
+    public Employee saveNewEmployee(Employee newEmployee) {
+        newEmployee.generateUuid();
+        return employeeRepository.save(newEmployee);
+    }
     public Employee getEmployeeById(Long id) {
         return employeeRepository.findById(id).get();
     }
