@@ -22,7 +22,7 @@ public class Employee {
     private String lastName;
     private LocalDate birthDate;
     @Column(nullable = false, unique = true)
-    private UUID uuid;
+    private String uuid;
 
     public Long getId() {
         return id;
@@ -56,12 +56,12 @@ public class Employee {
         this.birthDate = birthDate;
     }
 
-    public UUID getUuid() {
+    public String getUuid() {
         return uuid;
     }
     
     public void createUuid() {
-        uuid = UUID.randomUUID();
+        uuid = UUID.randomUUID().toString();
     }
     
 }

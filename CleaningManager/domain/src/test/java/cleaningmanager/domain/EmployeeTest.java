@@ -43,7 +43,7 @@ public class EmployeeTest {
         System.out.println("createUuid");
         Employee instance = new Employee();
         instance.createUuid();
-        assertTrue(instance.getUuid().toString()
+        assertTrue(instance.getUuid()
                 .matches("^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-5][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$"));
     }
     
