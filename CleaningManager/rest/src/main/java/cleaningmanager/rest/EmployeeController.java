@@ -26,11 +26,6 @@ public class EmployeeController {
         this.employeeService = employeeService;
     }
     
-    @GetMapping(path = "/byuuid/{uuid}")
-    public Employee findEmployeeByUuid(@PathVariable(name = "uuid") String uuid) {
-        return employeeService.findEmployeeByUuid(uuid);
-    }
-    
     @PostMapping(path = "")
     public Employee saveNewEmployee(@RequestBody Employee newEmployee) {
         return employeeService.saveNewEmployee(newEmployee);
