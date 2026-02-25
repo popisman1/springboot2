@@ -17,7 +17,7 @@ public class EmployeeTest {
     
     public EmployeeTest() {
     }
-   
+    
     @BeforeAll
     public static void setUpClass() {
     }
@@ -36,13 +36,13 @@ public class EmployeeTest {
 
    
     /**
-     * Test of generateUuid method, of class Employee.
+     * Test of createUuid method, of class Employee.
      */
     @Test
-    public void generatedUuidShouldMatchRegEx() {
-        System.out.println("GeneratedUuidShouldMatchRegEx");
+    public void testCreateUuid() {
+        System.out.println("createUuid");
         Employee instance = new Employee();
-        instance.generateUuid();
+        instance.createUuid();
         assertTrue(instance.getUuid().toString()
                 .matches("^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-5][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$"));
     }

@@ -32,7 +32,7 @@ public class EmployeeController {
     }
     
     @GetMapping(path = "/{employeeId}")
-    public Employee getEmployee(@PathVariable(name = "employeeId")Long id) {
+    public Employee getEmployee(@PathVariable(name = "employeeId") Long id) {
         return employeeService.getEmployeeById(id);
     }
     

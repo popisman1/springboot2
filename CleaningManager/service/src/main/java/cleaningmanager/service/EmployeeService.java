@@ -21,7 +21,7 @@ public class EmployeeService {
     }
     
     public Employee saveNewEmployee(Employee newEmployee) {
-        newEmployee.generateUuid();
+        newEmployee.createUuid();
         return employeeRepository.save(newEmployee);
     }
     public Employee getEmployeeById(Long id) {

@@ -60,9 +60,8 @@ public class Employee {
         return uuid;
     }
     
-    public void generateUuid() {
-        this.uuid = UUID.randomUUID();
+    public void createUuid() {
+        uuid = UUID.randomUUID();
     }
-    
     
 }
