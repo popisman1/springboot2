@@ -31,4 +31,8 @@ public class EmployeeService {
     public List<Employee> getListOfAllEmployee() {
         return employeeRepository.findAll();
     }
+    
+    public Employee findEmployeeByUuid(String uuid) {
+        return employeeRepository.findByUuid(uuid).get();
+    }
 }
