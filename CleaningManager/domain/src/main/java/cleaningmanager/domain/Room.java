@@ -12,7 +12,7 @@ import jakarta.persistence.Id;
  */
 @Entity
 public class Room {
-    
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
@@ -21,6 +21,7 @@ public class Room {
     @Column(length = 200)
     private String description;
     private int number;
+    private int readerId;
 
     public Long getId() {
         return id;
@@ -53,6 +54,13 @@ public class Room {
     public void setNumber(int number) {
         this.number = number;
     }
-    
-    
+
+    public int getReaderId() {
+        return readerId;
+    }
+
+    public void setReaderId(int readerId) {
+        this.readerId = readerId;
+    }
+
 }

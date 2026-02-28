@@ -8,6 +8,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestHeader;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
@@ -26,14 +27,22 @@ public class EmployeeController {
         this.employeeService = employeeService;
     }
     
+    @GetMapping(path = "/byuuid/{uuid}")
+    public Employee findEmployeeByUuid(@PathVariable(name = "uuid") String uuid) {
+        return employeeService.findEmployeeByUuid(uuid);
+    }
+    
+    
+    
     @PostMapping(path = "")
-    public Employee saveNewEmployee(@RequestBody Employee newEmployee) {
-        return employeeService.saveNewEmployee(newEmployee);
+    public Employee saveNewEmployee(@RequestBody Employee newEmployee, 
+            @RequestHeader(name = "user-uuid") String userUuid) {
+        return employeeService.saveNewEmployee(newEmployee, userUuid);
     }
     
     @GetMapping(path = "/{employeeId}")
-    public Employee getEmployee(@PathVariable(name = "employeeId") Long id) {
-        return employeeService.getEmployeeById(id);
+    public Employee findEmployeeById(@PathVariable(name = "employeeId") Long id) {
+        return employeeService.findEmployeeById(id);
     }
     
     @GetMapping(path = "")
