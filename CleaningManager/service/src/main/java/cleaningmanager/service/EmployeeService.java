@@ -3,6 +3,7 @@ package cleaningmanager.service;
 import cleaningmanager.domain.Employee;
 import cleaningmanager.domain.Role;
 import cleaningmanager.repository.EmployeeRepository;
+import cleaningmanager.service.logger.Logger;
 import java.util.List;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -22,6 +23,7 @@ public class EmployeeService {
     }
 
     public Employee findEmployeeByUuid(String uuid) {
+        Logger.get().info("Called EmployeeService.findEmployeeByUuid");
         return employeeRepository.findByUuid(uuid).get();
     }
 
