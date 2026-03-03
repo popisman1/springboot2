@@ -5,6 +5,7 @@ import cleaningmanager.domain.Role;
 import cleaningmanager.repository.EmployeeRepository;
 import cleaningmanager.service.logger.Logger;
 import java.util.List;
+import java.util.function.Supplier;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -23,7 +24,14 @@ public class EmployeeService {
     }
 
     public Employee findEmployeeByUuid(String uuid) {
-        Logger.get().info("Called EmployeeService.findEmployeeByUuid");
+        Logger.get().info(()->getBasicInfo());
+//        Logger.get().info(this::getBasicInfo);
+//        Logger.get().info(new Supplier() {
+//            @Override
+//            public Object get() {
+//                return "Called EmployeeService.findEmployeeByUuid";
+//            }
+//        });
         return employeeRepository.findByUuid(uuid).get();
     }
 
@@ -46,5 +54,9 @@ public class EmployeeService {
 
     boolean isAdmin(String userUuid) {
         return findEmployeeByUuid(userUuid).getRole() == Role.ADMIN;
+    }
+    
+    private String getBasicInfo() {
+        return "BLA BLA BLA";
     }
 }

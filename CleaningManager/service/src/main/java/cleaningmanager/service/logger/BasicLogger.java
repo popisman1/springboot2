@@ -1,18 +1,20 @@
 package cleaningmanager.service.logger;
 
+import java.util.function.Supplier;
+
 /**
  *
  * @author awi
  */
-public class BasicLogger implements Logger {
+class BasicLogger implements Logger {
 
     @Override
-    public void info(String message) {
-        System.out.println(message);
+    public void info(Supplier<String> messageSupplier) {
+        System.out.println(messageSupplier.get());
     }
 
     @Override
-    public void error(Exception e) {
+    public void error(Throwable e) {
         e.printStackTrace(System.err);
     }
     
