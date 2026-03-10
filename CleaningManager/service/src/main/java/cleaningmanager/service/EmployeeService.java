@@ -26,6 +26,7 @@ public class EmployeeService {
     public Employee findEmployeeByUuid(String uuid) {
         Logger.get().info(()->getBasicInfo());
 //        Logger.get().info(this::getBasicInfo);
+//        Logger.get().ibn
 //        Logger.get().info(new Supplier() {
 //            @Override
 //            public Object get() {
