@@ -24,15 +24,7 @@ public class EmployeeService {
     }
 
     public Employee findEmployeeByUuid(String uuid) {
-//        Logger.get().info(()->getBasicInfo());
-//        Logger.get().info(this::getBasicInfo);
-        Logger.get().info(()->"Called EmployeeService.findEmployeeByUuid");
-//        Logger.get().info(new Supplier() {
-//            @Override
-//            public Object get() {
-//                return "Called EmployeeService.findEmployeeByUuid";
-//            }
-//        });
+        Logger.get().info(()->"Called EmployeeService.findEmployeeByUuid(" + uuid + ")");
         return employeeRepository.findByUuid(uuid).get();
     }
 
@@ -57,8 +49,4 @@ public class EmployeeService {
         return findEmployeeByUuid(userUuid).getRole() == Role.ADMIN;
     }
     
-    // Dummy method to show method referensing in findEmployeeByUuid logging
-    private String getBasicInfo() {
-        return "BLA BLA BLA";
-    }
 }
